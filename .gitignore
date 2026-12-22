@@ -6,3 +6,6 @@ __pycache__/
 venv/
 models/
 *.gguf
+
+# Local llama.cpp source and build
+llama.cpp/
