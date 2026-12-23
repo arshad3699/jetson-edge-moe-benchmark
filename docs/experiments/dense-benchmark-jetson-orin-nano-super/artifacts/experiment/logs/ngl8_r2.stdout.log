@@ -1,0 +1,16 @@
+A research team is evaluating language models on a small edge computer that must operate reliably without a data-center connection. The device has limited memory, shared CPU and GPU resources, and a fixed thermal envelope. The team wants to understand how model architecture and accelerator offloading affect responsiveness and energy use.
+
+The benchmark compares a compact dense model with a sparse mixture-of-experts model. A dense model uses its parameters for every generated token. A mixture-of-experts model contains specialized feed-forward networks and a router that selects a subset of experts for each token. This can reduce active computation, but expert weights still require memory and data movement, so total parameter count, routing overhead, and quantization matter.
+
+For fair measurement, researchers use the same fixed prompt, context, batch, microbatch, CPU thread count, seed, and generation limit in every configuration. They repeat each configuration three times and preserve every raw log. Prompt processing and autoregressive generation are reported separately because prompt tokens can be processed in parallel while generated tokens depend on earlier outputs.
+
+The team records software versions, model hashes, accelerator layers, warnings, and failures. A run with an allocation warning is not considered clean even if it returns text. Results should include individual repetitions, averages, variability, and limitations so another researcher can interpret and reproduce the experiment.
+ 
+The team also wants to investigate the impact of different accelerator offloading strategies on model performance and energy efficiency. They use a combination of the following strategies:
+ 
+1. **Data parallelism**: Offload computation to multiple GPUs in parallel.
+2. **Mixed precision**: Use lower precision (e.g., 16-bit) for some computations to reduce memory usage.
+3. **Mixed precision with quantization**: Use lower precision and quantization for some computations.
+4. **Mixed precision with quantization and data parallelism**: Use lower precision and data parallelism for some computations.
+5. **Mixed precision with quantization and mixed precision**:
+

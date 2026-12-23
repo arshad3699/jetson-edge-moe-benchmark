@@ -1,0 +1,4 @@
+experiment_id,status,reason,inference_started
+dense_longprompt_20261223T161107Z,failed_preflight,Preflight stopped before inference: version output stream handling error; no measured run.,no
+dense_longprompt_20261223T161324Z_run2,failed_preflight,Preflight stopped before inference: controller exception; no measured run.,no
+dense_longprompt_20261223T161407Z_run3,failed_preflight,Preflight stopped before inference: intermittent thermal sysfs read TypeError; no measured run.,no

@@ -1,0 +1,425 @@
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: Orin, compute capability 8.7, VMM: no
+build: 4404 (0827b2c1d) with cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0 for aarch64-linux-gnu
+main: llama backend init
+main: load the model and apply lora adapter, if any
+llama_load_model_from_file: using device CUDA0 (Orin) - 2453 MiB free
+llama_model_loader: loaded meta data with 35 key-value pairs and 147 tensors from ${REPO_ROOT}/models/llama-3.2-1b-instruct-q4km/Llama-3.2-1B-Instruct-Q4_K_M.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 1B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 1B
+llama_model_loader: - kv   6:                            general.license str              = llama3.2
+llama_model_loader: - kv   7:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   8:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   9:                          llama.block_count u32              = 16
+llama_model_loader: - kv  10:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  11:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv  12:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  13:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  14:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  15:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  16:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  17:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  18:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  19:                          general.file_type u32              = 15
+llama_model_loader: - kv  20:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  21:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  22:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  23:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  24:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  25:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  26:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  27:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  29:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  30:               general.quantization_version u32              = 2
+llama_model_loader: - kv  31:                      quantize.imatrix.file str              = /models_out/Llama-3.2-1B-Instruct-GGU...
+llama_model_loader: - kv  32:                   quantize.imatrix.dataset str              = /training_dir/calibration_datav3.txt
+llama_model_loader: - kv  33:             quantize.imatrix.entries_count i32              = 112
+llama_model_loader: - kv  34:              quantize.imatrix.chunks_count i32              = 125
+llama_model_loader: - type  f32:   34 tensors
+llama_model_loader: - type q4_K:   96 tensors
+llama_model_loader: - type q6_K:   17 tensors
+llm_load_vocab: special tokens cache size = 256
+llm_load_vocab: token to piece cache size = 0.7999 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = llama
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 128256
+llm_load_print_meta: n_merges         = 280147
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 131072
+llm_load_print_meta: n_embd           = 2048
+llm_load_print_meta: n_layer          = 16
+llm_load_print_meta: n_head           = 32
+llm_load_print_meta: n_head_kv        = 8
+llm_load_print_meta: n_rot            = 64
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 64
+llm_load_print_meta: n_embd_head_v    = 64
+llm_load_print_meta: n_gqa            = 4
+llm_load_print_meta: n_embd_k_gqa     = 512
+llm_load_print_meta: n_embd_v_gqa     = 512
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-05
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 8192
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 0
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 500000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 131072
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 1B
+llm_load_print_meta: model ftype      = Q4_K - Medium
+llm_load_print_meta: model params     = 1.24 B
+llm_load_print_meta: model size       = 762.81 MiB (5.18 BPW) 
+llm_load_print_meta: general.name     = Llama 3.2 1B Instruct
+llm_load_print_meta: BOS token        = 128000 '<|begin_of_text|>'
+llm_load_print_meta: EOS token        = 128009 '<|eot_id|>'
+llm_load_print_meta: EOT token        = 128009 '<|eot_id|>'
+llm_load_print_meta: EOM token        = 128008 '<|eom_id|>'
+llm_load_print_meta: LF token         = 128 'Ä'
+llm_load_print_meta: EOG token        = 128008 '<|eom_id|>'
+llm_load_print_meta: EOG token        = 128009 '<|eot_id|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: offloading 8 repeating layers to GPU
+llm_load_tensors: offloaded 8/17 layers to GPU
+llm_load_tensors:        CUDA0 model buffer size =   278.66 MiB
+llm_load_tensors:   CPU_Mapped model buffer size =   762.81 MiB
+.............................................................
+llama_new_context_with_model: n_seq_max     = 1
+llama_new_context_with_model: n_ctx         = 512
+llama_new_context_with_model: n_ctx_per_seq = 512
+llama_new_context_with_model: n_batch       = 128
+llama_new_context_with_model: n_ubatch      = 128
+llama_new_context_with_model: flash_attn    = 0
+llama_new_context_with_model: freq_base     = 500000.0
+llama_new_context_with_model: freq_scale    = 1
+llama_new_context_with_model: n_ctx_per_seq (512) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_kv_cache_init: kv_size = 512, offload = 1, type_k = 'f16', type_v = 'f16', n_layer = 16
+llama_kv_cache_init:      CUDA0 KV buffer size =     8.00 MiB
+llama_kv_cache_init:        CPU KV buffer size =     8.00 MiB
+llama_new_context_with_model: KV self size  =   16.00 MiB, K (f16):    8.00 MiB, V (f16):    8.00 MiB
+llama_new_context_with_model:        CPU  output buffer size =     0.49 MiB
+llama_new_context_with_model:      CUDA0 compute buffer size =   269.11 MiB
+llama_new_context_with_model:  CUDA_Host compute buffer size =     1.25 MiB
+llama_new_context_with_model: graph nodes  = 518
+llama_new_context_with_model: graph splits = 93 (with bs=128), 3 (with bs=1)
+common_init_from_params: setting dry_penalty_last_n to ctx_size = 512
+common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+main: llama threadpool init, n_threads = 4
+
+system_info: n_threads = 4 (n_threads_batch = 4) / 6 | CUDA : ARCHS = 870 | NO_VMM = 1 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | AARCH64_REPACK = 1 | 
+
+main: prompt: 'A research team is evaluating language models on a small edge computer that must operate reliably without a data-center connection. The device has limited memory, shared CPU and GPU resources, and a fixed thermal envelope. The team wants to understand how model architecture and accelerator offloading affect responsiveness and energy use.
+
+The benchmark compares a compact dense model with a sparse mixture-of-experts model. A dense model uses its parameters for every generated token. A mixture-of-experts model contains specialized feed-forward networks and a router that selects a subset of experts for each token. This can reduce active computation, but expert weights still require memory and data movement, so total parameter count, routing overhead, and quantization matter.
+
+For fair measurement, researchers use the same fixed prompt, context, batch, microbatch, CPU thread count, seed, and generation limit in every configuration. They repeat each configuration three times and preserve every raw log. Prompt processing and autoregressive generation are reported separately because prompt tokens can be processed in parallel while generated tokens depend on earlier outputs.
+
+The team records software versions, model hashes, accelerator layers, warnings, and failures. A run with an allocation warning is not considered clean even if it returns text. Results should include individual repetitions, averages, variability, and limitations so another researcher can interpret and reproduce the experiment.
+'
+main: number of tokens in prompt = 263
+128000 -> '<|begin_of_text|>'
+    32 -> 'A'
+  3495 -> ' research'
+  2128 -> ' team'
+   374 -> ' is'
+ 38663 -> ' evaluating'
+  4221 -> ' language'
+  4211 -> ' models'
+   389 -> ' on'
+   264 -> ' a'
+  2678 -> ' small'
+  6964 -> ' edge'
+  6500 -> ' computer'
+   430 -> ' that'
+  2011 -> ' must'
+ 14816 -> ' operate'
+ 57482 -> ' reliably'
+  2085 -> ' without'
+   264 -> ' a'
+   828 -> ' data'
+  7027 -> '-center'
+  3717 -> ' connection'
+    13 -> '.'
+   578 -> ' The'
+  3756 -> ' device'
+   706 -> ' has'
+  7347 -> ' limited'
+  5044 -> ' memory'
+    11 -> ','
+  6222 -> ' shared'
+ 14266 -> ' CPU'
+   323 -> ' and'
+ 23501 -> ' GPU'
+  5070 -> ' resources'
+    11 -> ','
+   323 -> ' and'
+   264 -> ' a'
+  8521 -> ' fixed'
+ 29487 -> ' thermal'
+ 35498 -> ' envelope'
+    13 -> '.'
+   578 -> ' The'
+  2128 -> ' team'
+  6944 -> ' wants'
+   311 -> ' to'
+  3619 -> ' understand'
+  1268 -> ' how'
+  1646 -> ' model'
+ 18112 -> ' architecture'
+   323 -> ' and'
+ 65456 -> ' accelerator'
+  1022 -> ' off'
+ 10853 -> 'loading'
+  7958 -> ' affect'
+100039 -> ' responsiveness'
+   323 -> ' and'
+  4907 -> ' energy'
+  1005 -> ' use'
+   382 -> '.
+
+'
+   791 -> 'The'
+ 29531 -> ' benchmark'
+ 43565 -> ' compares'
+   264 -> ' a'
+ 17251 -> ' compact'
+ 29050 -> ' dense'
+  1646 -> ' model'
+   449 -> ' with'
+   264 -> ' a'
+ 34544 -> ' sparse'
+ 21655 -> ' mixture'
+  8838 -> '-of'
+ 18882 -> '-exp'
+ 15916 -> 'erts'
+  1646 -> ' model'
+    13 -> '.'
+   362 -> ' A'
+ 29050 -> ' dense'
+  1646 -> ' model'
+  5829 -> ' uses'
+  1202 -> ' its'
+  5137 -> ' parameters'
+   369 -> ' for'
+  1475 -> ' every'
+  8066 -> ' generated'
+  4037 -> ' token'
+    13 -> '.'
+   362 -> ' A'
+ 21655 -> ' mixture'
+  8838 -> '-of'
+ 18882 -> '-exp'
+ 15916 -> 'erts'
+  1646 -> ' model'
+  5727 -> ' contains'
+ 28175 -> ' specialized'
+  5510 -> ' feed'
+ 45904 -> '-forward'
+ 14488 -> ' networks'
+   323 -> ' and'
+   264 -> ' a'
+  9457 -> ' router'
+   430 -> ' that'
+ 50243 -> ' selects'
+   264 -> ' a'
+ 27084 -> ' subset'
+   315 -> ' of'
+ 11909 -> ' experts'
+   369 -> ' for'
+  1855 -> ' each'
+  4037 -> ' token'
+    13 -> '.'
+  1115 -> ' This'
+   649 -> ' can'
+  8108 -> ' reduce'
+  4642 -> ' active'
+ 35547 -> ' computation'
+    11 -> ','
+   719 -> ' but'
+  6335 -> ' expert'
+ 14661 -> ' weights'
+  2103 -> ' still'
+  1397 -> ' require'
+  5044 -> ' memory'
+   323 -> ' and'
+   828 -> ' data'
+  7351 -> ' movement'
+    11 -> ','
+   779 -> ' so'
+  2860 -> ' total'
+  5852 -> ' parameter'
+  1797 -> ' count'
+    11 -> ','
+ 30158 -> ' routing'
+ 32115 -> ' overhead'
+    11 -> ','
+   323 -> ' and'
+ 10484 -> ' quant'
+  2065 -> 'ization'
+  5030 -> ' matter'
+   382 -> '.
+
+'
+  2520 -> 'For'
+  6762 -> ' fair'
+ 19179 -> ' measurement'
+    11 -> ','
+ 12074 -> ' researchers'
+  1005 -> ' use'
+   279 -> ' the'
+  1890 -> ' same'
+  8521 -> ' fixed'
+ 10137 -> ' prompt'
+    11 -> ','
+  2317 -> ' context'
+    11 -> ','
+  7309 -> ' batch'
+    11 -> ','
+  8162 -> ' micro'
+ 14377 -> 'batch'
+    11 -> ','
+ 14266 -> ' CPU'
+  4617 -> ' thread'
+  1797 -> ' count'
+    11 -> ','
+ 10533 -> ' seed'
+    11 -> ','
+   323 -> ' and'
+  9659 -> ' generation'
+  4017 -> ' limit'
+   304 -> ' in'
+  1475 -> ' every'
+  6683 -> ' configuration'
+    13 -> '.'
+  2435 -> ' They'
+ 13454 -> ' repeat'
+  1855 -> ' each'
+  6683 -> ' configuration'
+  2380 -> ' three'
+  3115 -> ' times'
+   323 -> ' and'
+ 21813 -> ' preserve'
+  1475 -> ' every'
+  7257 -> ' raw'
+  1515 -> ' log'
+    13 -> '.'
+ 60601 -> ' Prompt'
+  8863 -> ' processing'
+   323 -> ' and'
+  3154 -> ' aut'
+   461 -> 'ore'
+ 47819 -> 'gressive'
+  9659 -> ' generation'
+   527 -> ' are'
+  5068 -> ' reported'
+ 26214 -> ' separately'
+  1606 -> ' because'
+ 10137 -> ' prompt'
+ 11460 -> ' tokens'
+   649 -> ' can'
+   387 -> ' be'
+ 15590 -> ' processed'
+   304 -> ' in'
+ 15638 -> ' parallel'
+  1418 -> ' while'
+  8066 -> ' generated'
+ 11460 -> ' tokens'
+  6904 -> ' depend'
+   389 -> ' on'
+  6931 -> ' earlier'
+ 16674 -> ' outputs'
+   382 -> '.
+
+'
+   791 -> 'The'
+  2128 -> ' team'
+  7576 -> ' records'
+  3241 -> ' software'
+ 11028 -> ' versions'
+    11 -> ','
+  1646 -> ' model'
+ 51357 -> ' hashes'
+    11 -> ','
+ 65456 -> ' accelerator'
+ 13931 -> ' layers'
+    11 -> ','
+ 19530 -> ' warnings'
+    11 -> ','
+   323 -> ' and'
+ 28950 -> ' failures'
+    13 -> '.'
+   362 -> ' A'
+  1629 -> ' run'
+   449 -> ' with'
+   459 -> ' an'
+ 24691 -> ' allocation'
+ 10163 -> ' warning'
+   374 -> ' is'
+   539 -> ' not'
+  6646 -> ' considered'
+  4335 -> ' clean'
+  1524 -> ' even'
+   422 -> ' if'
+   433 -> ' it'
+  4780 -> ' returns'
+  1495 -> ' text'
+    13 -> '.'
+ 18591 -> ' Results'
+  1288 -> ' should'
+  2997 -> ' include'
+  3927 -> ' individual'
+ 86066 -> ' repetitions'
+    11 -> ','
+ 49920 -> ' averages'
+    11 -> ','
+ 54709 -> ' variability'
+    11 -> ','
+   323 -> ' and'
+  9669 -> ' limitations'
+   779 -> ' so'
+  2500 -> ' another'
+ 32185 -> ' researcher'
+   649 -> ' can'
+ 14532 -> ' interpret'
+   323 -> ' and'
+ 23645 -> ' reproduce'
+   279 -> ' the'
+  9526 -> ' experiment'
+   627 -> '.
+'
+
+sampler seed: 42
+sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 512
+	top_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000
+sampler chain: logits -> logit-bias -> penalties -> dry -> top-k -> typical -> top-p -> min-p -> xtc -> temp-ext -> dist 
+generate: n_ctx = 512, n_batch = 128, n_predict = 128, n_keep = 1
+
+llama_perf_sampler_print:    sampling time =      32.26 ms /   391 runs   (    0.08 ms per token, 12121.02 tokens per second)
+llama_perf_context_print:        load time =    2119.97 ms
+llama_perf_context_print: prompt eval time =    1048.70 ms /   263 tokens (    3.99 ms per token,   250.79 tokens per second)
+llama_perf_context_print:        eval time =   16829.92 ms /   127 runs   (  132.52 ms per token,     7.55 tokens per second)
+llama_perf_context_print:       total time =   17951.14 ms /   390 tokens

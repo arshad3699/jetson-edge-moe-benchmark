@@ -1,0 +1,35 @@
+{
+  "experiment_id": "dense_longprompt_20261223T161504Z_run4",
+  "created_utc": "2026-12-23T16:15:04.596157+00:00",
+  "host": "Jetson Orin Nano Super",
+  "binary": "${REPO_ROOT}/llama.cpp/build-novmm/bin/llama-cli",
+  "binary_version": "ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no\nggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no\nggml_cuda_init: found 1 CUDA devices:\n  Device 0: Orin, compute capability 8.7, VMM: no\nversion: 4404 (0827b2c1d)\nbuilt with cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0 for aarch64-linux-gnu\n",
+  "model": "${REPO_ROOT}/models/llama-3.2-1b-instruct-q4km/Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+  "gpu_layers": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "repetitions": 3,
+  "context": 512,
+  "batch": 128,
+  "microbatch": 128,
+  "threads": 4,
+  "seed": 42,
+  "generation_tokens_requested": 128,
+  "sampling": {
+    "temperature": 0,
+    "top_p": 1
+  },
+  "stop_limits": {
+    "ram_available_mb": 1024,
+    "swap_free_mb": 1536,
+    "temperature_c": 80.0
+  },
+  "model_sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
+  "original_vmm_build_preserved": true,
+  "verified_prompt_tokens": 263,
+  "prompt_sha256": "96f2a78457546479d815c6de01c94ce55acbd5a22c078194f4c4a89b7bed7dcd"
+}

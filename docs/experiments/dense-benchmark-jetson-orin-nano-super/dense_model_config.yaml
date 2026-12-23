@@ -1,0 +1,14 @@
+models:
+  - id: llama-3.2-1b-instruct-q4km
+    display_name: Llama-3.2-1B-Instruct
+    type: dense
+    active_params_b: 1.0
+    total_params_b: 1.0
+    quantization: Q4_K_M
+    approx_size_gb: 0.8
+    gpu_layers: 99
+    sources:
+      - repo_id: bartowski/Llama-3.2-1B-Instruct-GGUF
+        filename: Llama-3.2-1B-Instruct-Q4_K_M.gguf
+      - repo_id: lmstudio-community/Llama-3.2-1B-Instruct-GGUF
+        filename: Llama-3.2-1B-Instruct-Q4_K_M.gguf
